@@ -1,12 +1,10 @@
 package exercise2;
 
 import common.SearchResult;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@Disabled("Enable when Exercise 2 is implemented")
 class SequentialSearchTest {
     private final SequentialSearch search = new SequentialSearch();
 
