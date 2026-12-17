@@ -2,7 +2,6 @@ package exercise4;
 
 import common.SearchResult;
 import exercise4.Benchmark.Measurement;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayOutputStream;
@@ -13,7 +12,6 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@Disabled("Enable when Exercise 4 is implemented")
 class BenchmarkTest {
     private final Benchmark benchmark = new Benchmark();
 
@@ -32,10 +30,10 @@ class BenchmarkTest {
     @Test
     void sumsComparisonCountsUsingALongAndCalculatesTheAverage() {
         Measurement result = benchmark.measure("Example",
-                (data, target) -> new SearchResult(-1, Integer.MAX_VALUE),
+                (data, target) -> new SearchResult(-1, target == 6 ? Integer.MAX_VALUE : 2),
                 new int[]{5}, new int[]{6, 7}, 0);
-        assertEquals(2L * Integer.MAX_VALUE, result.comparisons());
-        assertEquals((double) Integer.MAX_VALUE, result.averageComparisons());
+        assertEquals(2_147_483_649L, result.comparisons());
+        assertEquals(1_073_741_824.5, result.averageComparisons());
     }
 
     @Test
@@ -66,13 +64,17 @@ class BenchmarkTest {
         Measurement result = new Measurement(2, "Example", 1, 2, 0.5, 4, 2, 0);
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         try (PrintStream output = new PrintStream(bytes, true, StandardCharsets.UTF_8)) {
-            benchmark.printTable(List.of(result), output);
+            Measurement other = new Measurement(4, "Other", 2, 3, 1, 3, 1.5, 0.25);
+            benchmark.printTable(List.of(result, other), output);
         }
         String table = bytes.toString(StandardCharsets.UTF_8);
         assertTrue(table.contains("Dataset"));
         assertTrue(table.contains("Comparisons/s"));
         assertTrue(table.contains("Average Comparisons"));
         assertTrue(table.contains("Sorting Time (s)"));
-        assertTrue(table.contains("Example"));
+        List<String> lines = table.lines().toList();
+        assertEquals(3, lines.size());
+        assertEquals("2 | Example | 2 | 0.5 | 4.0 | 2.0 | 0.0", lines.get(1));
+        assertEquals("4 | Other | 3 | 1.0 | 3.0 | 1.5 | 0.25", lines.get(2));
     }
 }

@@ -1,27 +1,18 @@
-# Exercise 4 — Performance benchmark
+# Exercise 4 - Performance benchmark
 
-Branch `feature/exercise-4-benchmark`
+Each row shows one dataset size and one search algorithm.
 
-Work in `Benchmark.java`, `BenchmarkTest.java`, and this guide.
+- Comparisons counts all the values checked across all searches.
+- Time (s) shows how long the searches took.
+- Comparisons/s is the total comparisons divided by search time.
+- Average Comparisons is the total comparisons divided by the number of searches.
+- Sorting Time (s) shows how long it took to prepare the sorted copy.
 
-Implement `measure` by timing the search loop with `System.nanoTime()` and
-summing comparison counts in a `long`. The caller supplies the measured
-sorting duration in nanoseconds. Use these formulas.
+A higher rate can still mean a longer search time. For example, checking
+1,000 values at 500 comparisons per second takes 2 seconds. Checking only
+100 values at 100 comparisons per second takes 1 second.
 
-```java
-double seconds = (endTime - startTime) / 1_000_000_000.0;
-double comparisonsPerSecond = seconds == 0 ? 0 : comparisons / seconds;
-double averageComparisons = searches == 0 ? 0 : (double) comparisons / searches;
-double sortingSeconds = sortingNanos / 1_000_000_000.0;
-```
+Compare search times for the same dataset and targets. If you need to sort
+the data first, add the sorting time once to get the total time.
 
-Implement `printTable` with these columns in order.
-
-| Dataset | Algorithm | Comparisons | Time (s) | Comparisons/s | Average Comparisons | Sorting Time (s) |
-| --- | --- | --- | --- | --- | --- | --- |
-
-Use small lambda implementations of `SearchAlgorithm` for unit tests. Assert
-counts and arithmetic without timing thresholds. Enable the starter tests
-and run `mvn -Dtest=BenchmarkTest test`. Include passing test output in the
-pull request. Interpret the integrated results once both searches are
-available. A higher comparison rate alone does not imply lower search time.
+Run the tests with `mvn -Dtest=BenchmarkTest test`.
